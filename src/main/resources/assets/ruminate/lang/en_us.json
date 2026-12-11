@@ -1,0 +1,32 @@
+{
+  "key.categories.ruminate": "Ruminate",
+  "key.ruminate.cycle_mode": "Cycle build hints",
+
+  "ruminate.mode.changed": "Build hints: %s",
+  "ruminate.mode.full": "Full",
+  "ruminate.mode.minimal": "Minimal",
+  "ruminate.mode.off": "Off",
+
+  "ruminate.hint.wrong_orientation": "Wrong orientation",
+  "ruminate.hint.wrong_state": "Wrong variant",
+
+  "ruminate.blueprint.title": "Blueprint",
+  "ruminate.blueprint.placed": "%s / %s placed",
+  "ruminate.blueprint.step": "Step %s of %s",
+
+  "ruminate.configuration.title": "Ruminate Configuration",
+  "ruminate.configuration.mode": "Hint mode",
+  "ruminate.configuration.mode.tooltip": "Full shows everything, Minimal hides ghost models and labels, Off hides all hints.",
+  "ruminate.configuration.ghostOpacity": "Ghost opacity",
+  "ruminate.configuration.ghostOpacity.tooltip": "Opacity of ghost blocks, items and fluids.",
+  "ruminate.configuration.outlineOpacity": "Outline opacity",
+  "ruminate.configuration.outlineOpacity.tooltip": "Opacity of outlines, arrows and paths.",
+  "ruminate.configuration.labelScale": "Label size",
+  "ruminate.configuration.labelScale.tooltip": "Size of the floating labels.",
+  "ruminate.configuration.maxLabels": "Most labels at once",
+  "ruminate.configuration.maxLabels.tooltip": "The nearest labels are drawn first.",
+  "ruminate.configuration.palette": "Colour palette",
+  "ruminate.configuration.palette.tooltip": "Colourblind swaps the red, green and amber state colours for orange, blue and yellow.",
+  "ruminate.configuration.throughWalls": "Show through walls",
+  "ruminate.configuration.throughWalls.tooltip": "Draw faint outlines of hints hidden behind blocks, and keep their labels."
+}
