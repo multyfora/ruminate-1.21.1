@@ -6,15 +6,15 @@ Holographic build hints for NeoForge 1.21.1 mods: translucent ghost blocks, flui
 
 ```groovy
 repositories {
-    mavenLocal()
+    mavenCentral()
 }
 
 dependencies {
-    implementation "net.multyfora:ruminate:1.0.0"
+    implementation "io.github.multyfora:ruminate:0.7.1"
 }
 ```
 
-Run `./gradlew publishToMavenLocal` here first, or put this folder next to your mod and add `includeBuild('../ruminate-1.21.1')` to your `settings.gradle` so edits show up without publishing.
+To work against a local checkout instead, run `./gradlew publishToMavenLocal` here and add `mavenLocal()`, or put this folder next to your mod and add `includeBuild('../ruminate-1.21.1')` to your `settings.gradle`.
 
 In your `neoforge.mods.toml`:
 
@@ -22,7 +22,7 @@ In your `neoforge.mods.toml`:
 [[dependencies.yourmod]]
     modId="ruminate"
     type="required"
-    versionRange="[1.0.0,)"
+    versionRange="[0.7.1,)"
     ordering="NONE"
     side="CLIENT"
 ```

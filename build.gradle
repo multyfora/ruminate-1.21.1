@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
-    id 'maven-publish'
     id 'net.neoforged.moddev' version '2.0.147'
+    id 'com.vanniktech.maven.publish' version '0.37.0'
     id 'idea'
 }
 
@@ -18,7 +18,6 @@ base {
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
-    withSourcesJar()
 }
 
 tasks.named('jar', Jar) {
@@ -69,12 +68,41 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
 sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 
-publishing {
-    publications {
-        register('mavenJava', MavenPublication) {
-            from components.java
+mavenPublishing {
+    coordinates(mod_group_id, mod_id, mod_version)
+    publishToMavenCentral()
+    if (providers.gradleProperty('signingInMemoryKey').isPresent() || providers.gradleProperty('signing.keyId').isPresent()) {
+        signAllPublications()
+    }
+
+    pom {
+        name = mod_name
+        description = 'Holographic build hints for NeoForge 1.21.1 mods: ghost blocks, outlines, flow arrows, pointers, paths, blueprints and labels.'
+        url = 'https://github.com/multyfora/ruminate-1.21.1'
+        licenses {
+            license {
+                name = 'GNU General Public License v3.0 only'
+                url = 'https://www.gnu.org/licenses/gpl-3.0.txt'
+                distribution = 'repo'
+            }
+        }
+        developers {
+            developer {
+                id = 'multyfora'
+                name = 'multyfora'
+                url = 'https://github.com/multyfora'
+            }
+        }
+        scm {
+            url = 'https://github.com/multyfora/ruminate-1.21.1'
+            connection = 'scm:git:https://github.com/multyfora/ruminate-1.21.1.git'
+            developerConnection = 'scm:git:ssh://git@github.com/multyfora/ruminate-1.21.1.git'
         }
     }
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.addStringOption('Xdoclint:none', '-quiet')
 }
 
 tasks.withType(JavaCompile).configureEach {
